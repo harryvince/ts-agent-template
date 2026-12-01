@@ -1,4 +1,5 @@
-amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
 
 // Git hooks. Installed by `mise run setup`. Mandatory: never bypass with --no-verify or HK=0.
 // Every step shells out to the same commands as the mise tasks, so hooks, CI and agents agree.
@@ -40,6 +41,8 @@ local fast: Mapping<String, Step> = new {
     glob = List("package.json", "bun.lock")
     check = "mise run scan:deps"
   }
+  // Runs `hk validate --deny-warnings` when hk.pkl changes, so config warnings fail too.
+  ["hk_validate"] = Builtins.hk_validate
   ["iac"] {
     glob = List("**/Containerfile", "**/Dockerfile", ".github/workflows/*.yml")
     check = "mise run scan:config"

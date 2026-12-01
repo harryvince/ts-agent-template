@@ -36,9 +36,9 @@ This is why the template is Copier rather than "copy the repo": standards keep f
 | Lint | **oxlint** type-aware + [anti-slop](https://github.com/dmmulroy/anti-slop) (vendored, + Effect rules) + [landmines](https://github.com/interfere-inc/landmines) + Effect oxlint presets + banned-imports list that points at the Bun/Effect replacement. `--deny-warnings` |
 | Format | **oxfmt** (switch to `bun fmt` once `bun fmt --doctor` shows everything native) |
 | Change review | **[sem](https://github.com/Ataraxy-Labs/sem)**: `mise run review` prints an entity-level review certificate (changed functions, callers left behind, tests that reach the change); CI adds it to each PR's run summary. Telemetry off, `sem cloud` not used |
-| Git hooks | **hk** (`hk.pkl`): pre-commit = format, lint, typecheck, test, trivy secrets, semgrep, trivy deps (on lockfile change), trivy config (on Containerfile/workflow change); pre-push = `mise run check` + `mise run scan` |
+| Git hooks | **hk** (`hk.pkl`): pre-commit = format, lint, typecheck, test, trivy secrets, semgrep, trivy deps (on lockfile change), trivy config (on Containerfile/workflow change), `hk validate` (on `hk.pkl` change); pre-push = `mise run check` + `mise run scan` |
 | Agent guidance | `AGENTS.md` gives any coding agent the project commands and conventions. Run `mise run check` before finishing; hk checks commits and pushes, and CI checks every PR |
-| CI | `.github/workflows/ci.yml`: `hk check --all` (same steps as the hooks, all files) + build / image scan; actions pinned by SHA |
+| CI | `.github/workflows/ci.yml`: `hk check --all --github-annotations` (same steps as the hooks, all files) + build / image scan; actions pinned by SHA |
 | Cloudflare target | `cf` CLI + `cloudflare.config.ts` + Cloudflare Vite plugin v2, no wrangler |
 | Container target | `Containerfile`: Wolfi build stage → `bun build --compile` → `cgr.dev/chainguard/glibc-dynamic`, `USER nonroot` |
 
@@ -54,7 +54,7 @@ Files ending in `.jinja` are rendered, and everything else is copied verbatim. F
 
 ### Bumping versions
 
-Versions are pinned in `template/package.json.jinja`, `template/mise.toml.jinja`, `template/hk.pkl` (amends URL), `template/Containerfile` (wolfi `bun=` apk version) and the CI action SHAs. Keep these pairs in sync:
+Versions are pinned in `template/package.json.jinja`, `template/mise.toml.jinja`, `template/Containerfile` (wolfi `bun=` apk version) and the CI action SHAs. Keep these pairs in sync:
 
 - `oxlint` = `@oxlint/plugins`
 - `@effect/tsgo` must list the chosen `oxlint`, `oxlint-tsgolint` and `typescript` versions as supported (see its README)

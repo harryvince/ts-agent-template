@@ -24,7 +24,8 @@ jobs:
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
       - run: bun install --frozen-lockfile
       # Same steps as the git hooks, over every file: format, lint, typecheck, test, secrets, semgrep, trivy.
-      - run: hk check --all
+      # --github-annotations marks failed steps on the PR and adds a step summary to the run.
+      - run: hk check --all --github-annotations
       # Entity-level review certificate for the PR, shown on the run's summary page.
       - if: github.event_name == 'pull_request'
         run: mise run review "origin/${BASE_REF}...HEAD" >> "$GITHUB_STEP_SUMMARY"

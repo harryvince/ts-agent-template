@@ -2,7 +2,7 @@
 [tools]
 copier = "9.19.1"
 bun = "1.4.5"
-hk = "2.13.0"
+hk = "2.15.0"
 pkl = "0.33.1"
 
 [tasks.test]
